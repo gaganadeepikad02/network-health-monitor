@@ -16,14 +16,12 @@ Offline), and serves the data to a live web dashboard over a REST API and WebSoc
 
 ## Screenshots
 
-```md
 ![Dashboard](docs/screenshots/signup.png)
 ![Login](docs/screenshots/login.png)
 ![Demo](docs/screenshots/demo1.png)
 ![Demo](docs/screenshots/demo2.png)
 ![Demo](docs/screenshots/demo3.png)
 ![Demo](docs/screenshots/demo4.png)
-```
 
 ## Project structure
 
