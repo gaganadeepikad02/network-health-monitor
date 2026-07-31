@@ -16,11 +16,13 @@ Offline), and serves the data to a live web dashboard over a REST API and WebSoc
 
 ## Screenshots
 
-_Add screenshots of the running dashboard, login, and signup pages here, e.g.:_
-
 ```md
-![Dashboard](docs/screenshots/dashboard.png)
+![Dashboard](docs/screenshots/signup.png)
 ![Login](docs/screenshots/login.png)
+![Demo](docs/screenshots/demo1.png)
+![Demo](docs/screenshots/demo2.png)
+![Demo](docs/screenshots/demo3.png)
+![Demo](docs/screenshots/demo4.png)
 ```
 
 ## Project structure
@@ -90,6 +92,4 @@ requirements.txt
 - `NETGUARDIAN_SECRET_KEY` should be a unique random value in any deployment beyond
   your own machine.
 
-## License
 
-Add a license of your choice (e.g. MIT) if you want others to be able to reuse this code.
