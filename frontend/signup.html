@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>NetGuardian AI — Sign Up</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div class="auth-wrap">
+    <div class="auth-card">
+      <div class="auth-logo"><span class="shield">🛡</span><span>NETGUARDIAN AI</span></div>
+      <div class="auth-tag">Create your admin account</div>
+
+      <div id="msg" class="form-msg"></div>
+
+      <form id="signupForm">
+        <div class="field">
+          <label>Username</label>
+          <input type="text" id="username" required minlength="3">
+        </div>
+        <div class="field">
+          <label>Email</label>
+          <input type="email" id="email" required autocomplete="email">
+        </div>
+        <div class="field">
+          <label>Password</label>
+          <input type="password" id="password" required minlength="8" autocomplete="new-password">
+        </div>
+        <button type="submit" class="btn-primary" id="submitBtn">Sign Up</button>
+      </form>
+
+      <div class="auth-footer">Already have an account? <a href="login.html">Log in</a></div>
+    </div>
+  </div>
+
+  <script src="js/config.js"></script>
+  <script>
+    const form = document.getElementById('signupForm');
+    const msg = document.getElementById('msg');
+    const btn = document.getElementById('submitBtn');
+
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      msg.className = 'form-msg';
+      btn.disabled = true;
+      btn.textContent = 'Creating account...';
+
+      try {
+        const res = await fetch(`${API_BASE}/api/auth/signup`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            username: document.getElementById('username').value,
+            email: document.getElementById('email').value,
+            password: document.getElementById('password').value,
+          }),
+        });
+        const data = await res.json();
+
+        if (!res.ok) {
+          msg.textContent = data.detail || 'Signup failed';
+          msg.className = 'form-msg error';
+          return;
+        }
+
+        localStorage.setItem('netguardian_token', data.access_token);
+        window.location.href = 'dashboard.html';
+      } catch (err) {
+        msg.textContent = 'Could not reach the server. Is the API running?';
+        msg.className = 'form-msg error';
+      } finally {
+        btn.disabled = false;
+        btn.textContent = 'Sign Up';
+      }
+    });
+  </script>
+</body>
+</html>

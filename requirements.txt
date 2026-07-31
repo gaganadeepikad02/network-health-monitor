@@ -1,0 +1,13 @@
+psutil
+mysql-connector-python
+fastapi
+uvicorn[standard]
+websockets
+bcrypt
+pyjwt
+email-validator
+scikit-learn
+numpy
+reportlab
+openpyxl
+python-dotenv

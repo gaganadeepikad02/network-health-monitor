@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>NetGuardian AI — Dashboard</title>
+<link rel="stylesheet" href="css/style.css">
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+</head>
+<body>
+
+  <!-- Header -->
+  <header class="dash-header">
+    <div class="brand">
+      <span class="shield">🛡</span>
+      <div class="brand-text">
+        <span class="name">NETGUARDIAN AI</span>
+        <span class="tag">Network Monitoring</span>
+      </div>
+    </div>
+
+    <div class="header-search">
+      <span>🔍</span>
+      <input type="text" id="searchInput" placeholder="Search device (e.g. SW2)...">
+    </div>
+
+    <select id="filterSelect" class="btn-ghost" style="padding:7px 10px;">
+      <option value="All">All</option>
+      <option value="Router">Routers</option>
+      <option value="Switch">Switches</option>
+      <option value="AccessPoint">Access Points</option>
+      <option value="Critical">Critical Devices</option>
+    </select>
+
+    <div class="header-right">
+      <div class="live-pill"><span class="live-dot" id="liveDot"></span><span id="liveLabel">Live</span></div>
+
+      <button class="icon-btn" id="notifBtn" title="Alerts">
+        🔔
+        <span class="badge" id="notifBadge" style="display:none;">0</span>
+      </button>
+
+      <div class="user-chip">👤 <span id="usernameLabel">Admin</span></div>
+
+      <button class="icon-btn" id="logoutBtn" title="Logout">🚪</button>
+    </div>
+  </header>
+
+  <!-- Body -->
+  <div class="dash-body">
+    <div class="main-col">
+
+      <!-- Network Summary -->
+      <div class="panel">
+        <div class="panel-title">Network Summary <span class="eyebrow" id="summaryUpdated">—</span></div>
+        <div class="summary-grid" id="summaryGrid">
+          <!-- filled by JS -->
+        </div>
+      </div>
+
+      <!-- Network Topology -->
+      <div class="panel">
+        <div class="panel-title">Network Topology <span class="eyebrow">click a node for details</span></div>
+        <svg class="topology-svg" id="topologySvg" viewBox="0 0 700 260"></svg>
+      </div>
+
+      <!-- Device Monitoring Table -->
+      <div class="panel">
+        <div class="panel-title">Device Monitoring</div>
+        <table>
+          <thead>
+            <tr>
+              <th>Device</th><th>Type</th><th>CPU</th><th>Memory</th>
+              <th>Latency</th><th>Packet Loss</th><th>Status</th>
+            </tr>
+          </thead>
+          <tbody id="deviceTableBody"></tbody>
+        </table>
+      </div>
+
+      <!-- Live Alerts -->
+      <div class="panel">
+        <div class="panel-title">Live Alerts</div>
+        <div id="alertsList"><div class="empty-state">No alerts yet</div></div>
+      </div>
+
+      <!-- AI Prediction -->
+      <div class="panel">
+        <div class="panel-title">AI Prediction</div>
+        <div id="predictionBox" class="empty-state">Loading...</div>
+      </div>
+
+      <!-- Root Cause Analysis & Recommended Actions -->
+      <div class="panel">
+        <div class="panel-title">Root Cause Analysis &amp; Recommended Actions</div>
+        <div id="rcaList"><div class="empty-state">All devices operating normally</div></div>
+      </div>
+
+      <!-- Charts -->
+      <div class="panel">
+        <div class="panel-title">
+          Trends
+          <select id="chartDeviceSelect" class="btn-ghost"></select>
+        </div>
+        <div class="chart-wrap"><canvas id="trendChart"></canvas></div>
+      </div>
+
+    </div>
+
+    <div class="side-col">
+
+      <!-- Device Availability -->
+      <div class="panel">
+        <div class="panel-title">Device Availability</div>
+        <div id="availabilityBox"></div>
+      </div>
+
+      <!-- Performance Metrics -->
+      <div class="panel">
+        <div class="panel-title">Performance Metrics</div>
+        <div class="modal-grid" id="perfGrid"></div>
+      </div>
+
+      <!-- Health History -->
+      <div class="panel">
+        <div class="panel-title">Health History</div>
+        <div class="chart-wrap" style="height:120px;"><canvas id="healthHistoryChart"></canvas></div>
+      </div>
+
+      <!-- Export Report -->
+      <div class="panel">
+        <div class="panel-title">Export Report</div>
+        <div class="export-row">
+          <button class="btn-ghost" id="exportCsv">CSV</button>
+          <button class="btn-ghost" id="exportJson">JSON</button>
+          <button class="btn-ghost" id="exportPdf">PDF</button>
+          <button class="btn-ghost" id="exportExcel">Excel</button>
+        </div>
+      </div>
+
+      <!-- AI Chat Assistant -->
+      <div class="panel">
+        <div class="panel-title">AI Chat Assistant</div>
+        <div id="chatLog" class="chat-log">
+          <div class="chat-msg bot">Hi! Ask me things like "what's wrong with GATEWAY" or "which devices are critical".</div>
+        </div>
+        <div class="chat-input-row">
+          <input type="text" id="chatInput" placeholder="Ask about an issue...">
+          <button class="btn-ghost" id="chatSendBtn">Send</button>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- Device Details Modal -->
+  <div class="modal-overlay" id="modalOverlay">
+    <div class="modal-box">
+      <div class="modal-title">
+        <span id="modalDeviceName">Device</span>
+        <span class="close-x" id="modalClose">✕</span>
+      </div>
+      <div class="modal-grid" id="modalGrid"></div>
+    </div>
+  </div>
+
+  <script src="js/config.js"></script>
+  <script src="js/dashboard.js"></script>
+</body>
+</html>
